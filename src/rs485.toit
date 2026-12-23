@@ -288,12 +288,10 @@ class Rs485Uart2_ extends Rs485HalfDuplexUart_:
 
   set-mode --read/bool=false --write/bool=false:
     if read == write: throw "INVALID_ARGUMENT"
-    if read:
-      read-enable_.set 0
-      write-enable_.set 1
-    else:
-      read-enable_.set 1
-      write-enable_.set 0
+    // The read-enable pin is active low, and the write-enable pin is active high.
+    level := read ? 0 : 1
+    read-enable_.set level
+    write-enable_.set level
     super --read=read --write=write
 
   close:
